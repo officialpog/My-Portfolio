@@ -22,7 +22,6 @@ const MESSAGES = [
 
 const IGNORED = 'a, button, input, dialog, nav, article, aside, .glass';
 const DURATION_MS = 2200;
-const LABEL_SPACE_PX = 320;
 
 const randomMessage = (previous?: string) => {
   const choices = MESSAGES.filter((message) => message !== previous);
@@ -54,13 +53,13 @@ export default function ClickPing() {
 
   if (!ping) return null;
 
-  const labelSide = ping.x > window.innerWidth - LABEL_SPACE_PX ? 'right-4' : 'left-4';
+  const labelSide = ping.x > window.innerWidth / 2 ? 'right-4' : 'left-4';
 
   return (
     <div key={ping.id} aria-hidden="true" className="pointer-events-none fixed z-50" style={{ left: ping.x, top: ping.y }}>
       <span className="absolute -left-6 -top-6 size-12 animate-ping rounded-full border-2 border-cyber [animation-iteration-count:1]" />
       <span className="absolute -left-1 -top-1 size-2 rounded-full bg-cyber" />
-      <span className={`absolute top-3 ${labelSide} rounded border border-cyber/40 bg-slate-950/90 px-3 py-1 font-mono text-xs whitespace-nowrap text-cyber`}>
+      <span className={`absolute top-3 ${labelSide} rounded border border-cyber/40 bg-slate-950/90 px-3 py-1 font-mono text-xs w-max max-w-[45vw] text-cyber`}>
         {ping.message}
       </span>
     </div>

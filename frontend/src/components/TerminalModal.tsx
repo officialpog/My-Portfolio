@@ -30,7 +30,7 @@ export default function TerminalModal({ open, onClose }: { open: boolean; onClos
     setInput('');
     if (command === 'clear') return setLines([]);
     if (command === 'exit') return onClose();
-    setLines((old) => [...old, `$ ${command}`, commands[command]?.() ?? `command not found: ${command}`]);
+    setLines((old) => [...old, `$ ${command}`, Object.hasOwn(commands, command) ? commands[command]() : `command not found: ${command}`]);
   }
 
   function recall(event: KeyboardEvent) {
